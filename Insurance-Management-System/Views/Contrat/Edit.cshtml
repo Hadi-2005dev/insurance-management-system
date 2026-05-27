@@ -1,0 +1,72 @@
+﻿@model Project_Stage.Models.Contrat
+@{
+    ViewData["Title"] = "Modifier le contrat";
+    var role = Context.Session.GetString("UserRole");
+}
+<link rel="stylesheet" href="~/css/contrat.css" asp-append-version="true" />
+
+<div class="contract-container">
+    <h2 class="contract-title">Modifier le contrat</h2>
+
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="All" class="texte-erreur rouge"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="contract-form-group">
+            <label asp-for="contract_type_id">Type d'assurance</label>
+
+            @if (role == "Admin")
+            {
+                <input type="text" class="champ-formulaire" value="@Model.ContractType?.Name" readonly />
+                <input type="hidden" asp-for="contract_type_id" />
+            }
+            else
+            {
+
+                <select asp-for="contract_type_id" class="champ-formulaire" asp-items="ViewBag.TypesContrats">
+                    <option value="">-- Sélectionner un type d'assurance --</option>
+                </select>
+            }
+
+            <span asp-validation-for="contract_type_id" class="texte-erreur"></span>
+        </div>
+
+
+        <div class="contract-form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="champ-formulaire"></textarea>
+            <span asp-validation-for="Description" class="texte-erreur"></span>
+        </div>
+
+        <div class="contract-form-group">
+            <label asp-for="DateDebut"></label>
+            <input asp-for="DateDebut" type="date" class="champ-formulaire" />
+            <span asp-validation-for="DateDebut" class="texte-erreur"></span>
+        </div>
+
+        <div class="contract-form-group">
+            <label asp-for="DateFin"></label>
+            <input asp-for="DateFin" type="date" class="champ-formulaire" />
+            <span asp-validation-for="DateFin" class="texte-erreur"></span>
+        </div>
+
+        @if (role == "Admin")
+        {
+            <div class="contract-form-group">
+                <label asp-for="Montant"></label>
+                <input asp-for="Montant" class="champ-formulaire" readonly />
+                <span asp-validation-for="Montant" class="texte-erreur"></span>
+            </div>
+        }
+
+        <input type="hidden" asp-for="UserId" />
+
+        <div class="contract-buttons">
+            <button type="submit" class="contract-btn save">Enregistrer</button>
+            <a asp-action="List" class="contract-btn cancel">Annuler</a>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

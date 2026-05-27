@@ -1,0 +1,20 @@
+﻿@model Project_Stage.Models.Contrat
+@{
+    ViewData["Title"] = "Supprimer le contrat";
+}
+<link rel="stylesheet" href="~/css/contrat.css" asp-append-version="true" />
+
+<div class="contract-container">
+    <h2 class="contract-title">Confirmation de suppression</h2>
+
+    <p>Es tu sur de vouloir supprimer le contrat <strong>@Model.ContractType</strong> ?</p>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="contract-buttons">
+            <a asp-action="List" class="contract-btn cancel">Annuler</a>
+            <button type="submit" class="contract-btn delete">Supprimer</button>
+        </div>
+    </form>
+</div>

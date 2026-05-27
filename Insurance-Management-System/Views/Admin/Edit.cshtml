@@ -1,0 +1,86 @@
+﻿@* @model Project_Stage.Models.UserEditViewModel
+@{
+    ViewData["Title"] = "Edit User";
+}
+<link rel="stylesheet" href="~/css/Login.css" asp-append-version="true" />
+
+<body class="login-page">
+    <div class="login-container">
+        <div class="form-container">
+            <form asp-action="Edit" asp-controller="Admin" method="post">
+                <div asp-validation-summary="All" class="texte-erreur"></div>
+                <h1>Edit User</h1>
+
+                <input type="hidden" asp-for="Id" />
+
+                <input asp-for="FullName" placeholder="Full Name" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+
+                <input asp-for="Email" placeholder="Email address" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+
+                <select asp-for="RoleId" class="styled-select"
+                        asp-items="@(new SelectList(Model.AvailableRoles, "Id", "Nom"))">
+                    <option disabled selected>Choisir un rôle</option>
+                </select>
+                <span asp-validation-for="RoleId" class="text-danger"></span>
+
+                <input asp-for="Telephone" placeholder="Téléphone" />
+                <span asp-validation-for="Telephone" class="text-danger"></span>
+
+                <input asp-for="Adresse" placeholder="Adresse" />
+                <span asp-validation-for="Adresse" class="text-danger"></span>
+
+                <input asp-for="DateNaissance" type="date" />
+                <span asp-validation-for="DateNaissance" class="text-danger"></span>
+
+                <button type="submit">Enregistrer</button>
+                <p style="margin-top: 15px;">
+                    <a asp-action="List">Retour à la liste</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</body>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+ *@
+
+@model Project_Stage.Models.UserEditViewModel
+@{
+    ViewData["Title"] = "Modifier le rôle";
+}
+<link rel="stylesheet" href="~/css/Login.css" asp-append-version="true" />
+
+<body class="login-page">
+    <div class="login-container">
+        <div class="form-container">
+            <form asp-action="Edit" asp-controller="Admin" method="post">
+                <div asp-validation-summary="All" class="texte-erreur"></div>
+                <h1>Modifier le rôle</h1>
+
+                <input type="hidden" asp-for="Id" />
+
+                <p><strong>Nom de l'utilisateur:</strong> @Model.FullName</p>
+                <p><strong>Email:</strong> @Model.Email</p>
+
+                <select asp-for="RoleId" class="styled-select"
+                        asp-items="@(new SelectList(Model.AvailableRoles, "Id", "Nom"))">
+                    <option disabled selected>Choisir un rôle</option>
+                </select>
+                <span asp-validation-for="RoleId" class="text-danger"></span>
+
+                <button type="submit">Enregistrer</button>
+                <p style="margin-top: 15px;">
+                    <a asp-action="List">Retour à la liste</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</body>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

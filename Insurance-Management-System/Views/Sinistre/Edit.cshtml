@@ -1,0 +1,58 @@
+﻿@model Project_Stage.Models.Sinistre
+
+@{
+    ViewData["Title"] = "Modifier un sinistre";
+    
+}
+
+<link rel="stylesheet" href="~/css/sinistre.css" asp-append-version="true" />
+
+<div class="sinistre-container">
+    <h2>@ViewData["Title"]</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group">
+            <label asp-for="TypeSinistreId" class="control-label"></label>
+            <select asp-for="TypeSinistreId" class="form-control" asp-items="ViewBag.TypeSinistreList">
+                <option value="">-- Sélectionnez un type de sinistre --</option>
+            </select>
+            <span asp-validation-for="TypeSinistreId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ContratId" class="control-label"></label>
+            <select asp-for="ContratId" class="form-control" asp-items="ViewBag.ContratsClient">
+                <option value="">-- Sélectionnez un contrat --</option>
+            </select>
+            <span asp-validation-for="ContratId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Lieu" class="control-label"></label>
+            <input asp-for="Lieu" class="form-control" />
+            <span asp-validation-for="Lieu" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description" class="control-label"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+
+        <div class="form-group">
+            <label asp-for="DateEvenement" class="control-label"></label>
+            <input asp-for="DateEvenement" class="form-control" />
+            <span asp-validation-for="DateEvenement" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

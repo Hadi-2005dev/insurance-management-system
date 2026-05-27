@@ -1,0 +1,45 @@
+﻿@model Project_Stage.Models.RendezVous
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<link rel="stylesheet" href="~/css/rendezvous.css" />
+
+@{
+    ViewData["Title"] = "Prendre un rendez-vous";
+
+    var typesRdv = new List<SelectListItem>
+    {
+        new SelectListItem { Value = "Consultation", Text = "Consultation" },
+        new SelectListItem { Value = "Suivi", Text = "Suivi" },
+        new SelectListItem { Value = "Urgence", Text = "Urgence" }
+    };
+}
+
+<div class="page-container">
+    <h2 class="page-title">@ViewData["Title"]</h2>
+
+    <form asp-action="CreateRendezVous" method="post" class="form-rdv">
+        <div asp-validation-summary="All" class="texte-erreur rouge"></div>
+
+        <div class="form-group">
+            <label>Date & Heure</label><br />
+            <input asp-for="DateHeure" type="datetime-local" class="input-field" />
+            <span asp-validation-for="DateHeure" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Type de rendez-vous</label><br />
+            <select asp-for="TypeRendezVous" class="input-field" asp-items="typesRdv">
+                <option value="">-- Choisir un type --</option>
+            </select>
+            <span asp-validation-for="TypeRendezVous" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Description</label><br />
+            <input asp-for="Description" class="input-field" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn">Ajouter</button>
+    </form>
+</div>

@@ -1,0 +1,56 @@
+﻿@model Project_Stage.Models.User
+@{
+    ViewData["Title"] = "Détails de l'utilisateur";
+}
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="admin-container">
+    <h2 class="admin-title">Détails de l'utilisateur</h2>
+
+    <div class="details-grid">
+        <p><strong>Nom complet:</strong> @Model.FullName</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Role:</strong> @Model.Role.Nom</p>
+        <p><strong>Adresse:</strong> @Model.Adresse</p>
+        <p><strong>Date de naissance:</strong> @Model.DateNaissance?.ToString("dd/MM/yyyy")</p>
+        <p><strong>Telephone:</strong> @Model.Telephone</p>
+    </div>
+
+    @if (Model.contrats != null && Model.contrats.Any())
+    {
+        <h3 class="admin-title" style="margin-top: 30px;">Contrats associés</h3>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Date début</th>
+                    <th>Date fin</th>
+                    <th>Montant</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var contrat in Model.contrats)
+                {
+                    <tr>
+                        <td>@contrat.ContractType?.Name</td>
+                        <td>@contrat.Description</td>
+                        <td>@contrat.DateDebut.ToString("dd/MM/yyyy")</td>
+                        <td>@contrat.DateFin.ToString("dd/MM/yyyy")</td>
+                        <td>@contrat.Montant.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>Aucun contrat associé à cet utilisateur.</p>
+    }
+
+    <div class="btn-group">
+        <a class="action-btn edit" href="@Url.Action("Edit", "Admin", new { id = Model.Id })">Modifier</a>
+        <a class="action-btn delete" href="@Url.Action("Delete", "Admin", new { id = Model.Id })">Supprimer</a>
+        <a class="action-btn details" href="@Url.Action("List", "Admin")">Retour</a>
+    </div>
+</div>

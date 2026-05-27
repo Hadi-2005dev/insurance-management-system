@@ -1,0 +1,318 @@
+﻿body.contract-page {
+    background: url('/images/Leo.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    backdrop-filter: brightness(0.97) blur(1.5px);
+}
+
+.rouge {
+    color: red;
+}
+
+.contract-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.contract-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #1d3557;
+    text-align: center;
+}
+
+.contract-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+    .contract-table th,
+    .contract-table td {
+        text-align: left;
+        padding: 14px 16px;
+        border-bottom: 1px solid #edf1f5;
+        font-size: 15px;
+    }
+
+    .contract-table thead th {
+        background-color: #eff4fa;
+        font-weight: 600;
+        color: #333;
+    }
+
+.contract-form-group {
+    margin-bottom: 16px;
+}
+
+    .contract-form-group label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 6px;
+        color: #333;
+    }
+
+    .contract-form-group input,
+    .contract-form-group textarea,
+    .contract-form-group select {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        background-color: #f9f9f9;
+        transition: border-color 0.3s;
+    }
+
+        .contract-form-group input:focus,
+        .contract-form-group textarea:focus,
+        .contract-form-group select:focus {
+            border-color: #00bfff;
+            background-color: white;
+            outline: none;
+        }
+
+.contract-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.contract-btn {
+    padding: 10px 20px;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+    .contract-btn.save {
+        background-color: #28a745;
+        color: white;
+    }
+
+        .contract-btn.save:hover {
+            background-color: #218838;
+        }
+
+    .contract-btn.cancel {
+        background-color: #6c757d;
+        color: white;
+    }
+
+        .contract-btn.cancel:hover {
+            background-color: #5a6268;
+        }
+
+    .contract-btn.edit {
+        background-color: #e3f2fd;
+        color: #0d47a1;
+        border: 1px solid #64b5f6;
+    }
+
+        .contract-btn.edit:hover {
+            background-color: #bbdefb;
+        }
+
+    .contract-btn.delete {
+        background-color: #ffebee;
+        color: #b71c1c;
+        border: 1px solid #ef9a9a;
+    }
+
+        .contract-btn.delete:hover {
+            background-color: #ef9a9a;
+        }
+
+    .contract-btn.details {
+        background-color: #f0f4c3;
+        color: #33691e;
+        border: 1px solid #dce775;
+    }
+
+        .contract-btn.details:hover {
+            background-color: #dce775;
+        }
+
+.contract-details {
+    margin-top: 20px;
+}
+
+    .contract-details p {
+        font-size: 16px;
+        margin: 10px 0;
+        color: #333;
+    }
+
+.contract-back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    color: #1e90ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+    .contract-back-btn:hover {
+        text-decoration: underline;
+    }
+
+.contract-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+    .contract-table th,
+    .contract-table td {
+        text-align: left;
+        padding: 14px 16px;
+        border-bottom: 1px solid #edf1f5;
+        font-size: 15px;
+    }
+
+    .contract-table thead th {
+        background-color: #eff4fa;
+        font-weight: 600;
+        color: #333;
+    }
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.action-btn {
+    padding: 6px 12px;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+    .action-btn.voir {
+        background-color: #17a2b8;
+    }
+
+    .action-btn.modifier {
+        background-color: #007bff;
+    }
+
+    .action-btn.supprimer {
+        background-color: #dc3545;
+    }
+
+@media (max-width: 992px) {
+    .contract-container {
+        margin: 30px 15px;
+        padding: 25px;
+        max-width: 90%;
+    }
+
+    .contract-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .contract-table th,
+    .contract-table td {
+        padding: 12px 10px;
+        font-size: 14px;
+    }
+
+    .contract-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .contract-btn {
+        padding: 9px 16px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 576px) {
+    .contract-container {
+        margin: 20px 10px;
+        padding: 20px;
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    .contract-title {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .contract-table thead {
+        display: none; /* cache en-têtes pour affichage mobile */
+    }
+
+    .contract-table,
+    .contract-table tbody,
+    .contract-table tr,
+    .contract-table td {
+        display: block;
+        width: 100%;
+    }
+
+        .contract-table tr {
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eff4fa;
+            padding-bottom: 15px;
+        }
+
+        .contract-table td {
+            text-align: right;
+            padding-left: 50%;
+            position: relative;
+            font-size: 14px;
+            border: none;
+            border-bottom: 1px solid #ddd;
+        }
+
+            .contract-table td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 16px;
+                top: 14px;
+                font-weight: 600;
+                color: #333;
+                text-align: left;
+                white-space: nowrap;
+            }
+
+    .contract-buttons {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .contract-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+    }
+}
+

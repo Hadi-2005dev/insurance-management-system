@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Project_Stage.Models.Sinistre>
+
+@{
+    ViewData["Title"] = "Liste des Sinistres";
+}
+
+<link rel="stylesheet" href="~/css/sinistre-admin.css" asp-append-version="true" />
+
+<div class="container">
+    <h2 class="title">@ViewData["Title"]</h2>
+
+    <div class="table-wrapper">
+        <table class="table">
+            <thead>
+                <tr>
+                    
+                    <th>Type de sinistre</th>
+                    <th>Date de l'événement</th>
+                    <th>Lieu</th>
+                    <th>Statut</th>
+                    <th>Client</th>
+                    <th>Contrat</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sinistre in Model)
+                {
+                    <tr>
+                        
+                        <td>@sinistre.TypeSinistre?.Libelle</td>
+                        <td>@sinistre.DateEvenement.ToString("dd/MM/yyyy")</td>
+                        <td>@sinistre.Lieu</td>
+                        <td>@sinistre.Statut</td>
+                        <td>@sinistre.Client?.FullName</td>
+                        <td>@sinistre.Contrat?.Description</td>
+                        
+                        <td class="action-links">
+                            <a asp-action="Edit" asp-route-id="@sinistre.Id">Modifier</a> |
+                            <a asp-action="Delete" asp-route-id="@sinistre.Id">Supprimer</a>
+                        </td>
+                    </tr>
+
+                    
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+﻿@model Project_Stage.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+<link rel="stylesheet" href="~/css/Login.css" asp-append-version="true" />
+
+<body class="login-page">
+    <div class="login-container">
+        <div class="form-container">
+            <form asp-action="Login" asp-controller="User" method="post">
+                <h1>Login</h1>
+
+
+
+                @if (ViewBag.Message != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Message</div>
+                }
+
+
+                <input asp-for="Email" placeholder="Email address" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+
+                <input asp-for="Password" placeholder="Password" type="password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+
+                <button type="submit">Login</button>
+
+                <p style="margin-top: 15px;">
+                    Vous n'avez pas un compte? Inscrivez-vous ici.
+                    <a asp-controller="User" asp-action="Register">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+
+
+</body>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

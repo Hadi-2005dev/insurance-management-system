@@ -1,0 +1,46 @@
+﻿@model List<Project_Stage.Models.User>
+
+@{
+    ViewData["Title"] = "Liste des utilisateurs";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="admin-container">
+    <h2 class="admin-title">Liste des utilisateurs</h2>
+
+    <form method="get" asp-action="List" asp-controller="Admin" class="admin-search-form">
+        <div class="input-wrapper">
+            <input type="text" name="search" class="admin-search-input" placeholder="Rechercher un utilisateur..." />
+            <button class="admin-search-btn" type="submit">Rechercher</button>
+        </div>
+    </form>
+
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Nom complet</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.FullName</td>
+                        <td>@user.Email</td>
+                        <td>@user.Role.Nom</td>
+                        <td>
+                            <a class="action-btn details" href="@Url.Action("Details", "Admin", new { id = user.Id })">Détails</a>
+                            <a class="action-btn edit" href="@Url.Action("Edit", "Admin", new { id = user.Id })">Modifier</a>
+                            <a class="action-btn delete" href="@Url.Action("Delete", "Admin", new { id = user.Id })">Supprimer</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

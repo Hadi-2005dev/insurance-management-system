@@ -1,0 +1,79 @@
+﻿@model Project_Stage.Models.Contrat
+
+@{
+    ViewData["Title"] = "Ajouter un contrat";
+}
+
+<link rel="stylesheet" href="~/css/contrat.css" asp-append-version="true" />
+
+<div class="contract-container">
+    <h2 class="contract-title">Ajouter un contrat</h2>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div style="color:red; font-weight:bold;">
+            Erreurs :
+            <ul>
+                @foreach (var state in ViewData.ModelState)
+                {
+                    foreach (var error in state.Value.Errors)
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                }
+            </ul>
+        </div>
+    }
+
+    @if (ViewBag.Balance != null)
+    {
+        <div class="contract-balance">
+            <strong>Votre solde :</strong> @ViewBag.Balance.ToString("C")
+            <a asp-controller="User" asp-action="Recharger" class="btn">Recharger le solde</a>
+        </div>
+    }
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="contract-form-group">
+            <label asp-for="contract_type_id">Type de contrat</label>
+            <select asp-for="contract_type_id" asp-items="ViewBag.TypesContrats" class="champ-formulaire">
+                <option value="">-- Sélectionner un type --</option>
+            </select>
+            <span asp-validation-for="contract_type_id" class="texte-erreur"></span>
+        </div>
+
+        <div class="contract-form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="champ-formulaire"></textarea>
+            <span asp-validation-for="Description" class="texte-erreur"></span>
+        </div>
+
+        <div class="contract-form-group">
+            <label asp-for="DateDebut"></label>
+            <input asp-for="DateDebut" type="date" class="champ-formulaire" />
+            <span asp-validation-for="DateDebut" class="texte-erreur"></span>
+        </div>
+
+        <div class="contract-form-group">
+            <label asp-for="DateFin"></label>
+            <input asp-for="DateFin" type="date" class="champ-formulaire" />
+            <span asp-validation-for="DateFin" class="texte-erreur"></span>
+        </div>
+
+        <div class="contract-buttons">
+            <button type="submit" class="contract-btn save">Créer</button>
+            <a asp-action="List" class="contract-btn cancel">Annuler</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

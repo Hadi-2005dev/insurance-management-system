@@ -1,0 +1,83 @@
+﻿@model Project_Stage.Models.Sinistre
+
+@{
+    ViewData["Title"] = "Modifier le sinistre";
+}
+
+<link rel="stylesheet" href="~/css/sinistre-admin.css" asp-append-version="true" />
+
+<div class="form-container">
+    <h2 class="form-title">@ViewData["Title"]</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group">
+            <label asp-for="TypeSinistreId"></label>
+            <select asp-for="TypeSinistreId" class="form-control" asp-items="ViewBag.TypeSinistreList" disabled></select>
+            <input type="hidden" asp-for="TypeSinistreId" />
+            <span asp-validation-for="TypeSinistreId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DateEvenement"></label>
+            <input asp-for="DateEvenement" class="form-control" />
+            <span asp-validation-for="DateEvenement" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Lieu"></label>
+            <input asp-for="Lieu" class="form-control" readonly />
+            <span asp-validation-for="Lieu" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-control" readonly></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Statut"></label>
+            <select asp-for="Statut" class="form-control">
+                <option value="En attente">En attente</option>
+                <option value="Validé">Validé</option>
+                <option value="Refusé">Refusé</option>
+            </select>
+            <span asp-validation-for="Statut" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ContratId"></label>
+            <select asp-for="ContratId" class="form-control" asp-items="ViewBag.ContratList" disabled></select>
+            <input type="hidden" asp-for="ContratId" />
+            <span asp-validation-for="ContratId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ClientId"></label>
+            <select asp-for="ClientId" class="form-control" asp-items="ViewBag.Users">
+                <option value="">-- Sélectionner un client --</option>
+            </select>
+            <span asp-validation-for="ClientId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="CommentaireAdmin">Commentaire de l'administrateur</label>
+            <textarea name="Commentaire" class="form-control" rows="4">@ViewBag.Commentaire</textarea>
+            <span asp-validation-for="CommentaireAdmin" class="text-danger"></span>
+        </div>
+
+
+        <div class="form-actions">
+            <input type="submit" value="Enregistrer" class="btn-submit" />
+            <a asp-action="Index" class="btn-cancel">Annuler</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "À propos de LiaAssurex";
+}
+<link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
+
+<section class="hero">
+    
+    <div class="hero-content">
+        <h1>L'assurance réinventée pour un monde moderne</h1>
+        <p>
+            Chez <strong>LiaAssurex</strong>, nous croyons que l’assurance ne doit pas être compliquée. Notre mission est de simplifier l’expérience des clients
+            grâce à des solutions digitales efficaces, un accompagnement humain, et une approche centrée sur la confiance.
+        </p>
+        <p>
+            Fondée avec la volonté de moderniser le secteur, LiaAssurex propose une nouvelle manière d’accéder à vos protections.
+            Que ce soit pour votre santé, votre entreprise ou vos biens, nous mettons à votre disposition des produits clairs, flexibles
+            et accessibles, accompagnés d’un service client attentif.
+        </p>
+        <p>
+            Grâce à notre plateforme en ligne intuitive, vous pouvez gérer vos contrats, déclarer un sinistre ou obtenir un devis en quelques clics.
+            Nous combinons les nouvelles technologies avec l'expertise d’agents qualifiés pour vous offrir une assurance sur mesure, sans surprise.
+        </p>
+        <p>
+            En choisissant LiaAssurex, vous choisissez une équipe passionnée, des valeurs solides et une relation de proximité.
+            Nous sommes fiers d’accompagner chaque jour des milliers de clients dans la protection de ce qui compte vraiment.
+        </p>
+        
+
+        <a href="@Url.Action("Login", "User")" class="btn-primary">Se connecter</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="/images/lia-cover.jpg" alt="Image d'entreprise LiaAssurex" />
+    </div>
+</section>
+
+<section class="values-section">
+    <h2>Nos valeurs</h2>
+    <img src="~/images/team.jpg" alt="Équipe professionnelle" class="team-img" />
+    <div class="values-list">
+        <div class="value-item">
+            <h3>Transparence</h3>
+            <p>Des garanties claires, des tarifs justes, et une communication honnête à chaque étape.</p>
+        </div>
+        <div class="value-item">
+            <h3>Innovation</h3>
+            <p>Nous développons des outils modernes pour vous offrir une expérience fluide et efficace.</p>
+        </div>
+        <div class="value-item">
+            <h3>Proximité</h3>
+            <p>Un service humain, réactif et toujours à votre écoute, partout en ligne ou en agence.</p>
+        </div>
+    </div>
+</section>

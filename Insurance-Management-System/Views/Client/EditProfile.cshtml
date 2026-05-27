@@ -1,0 +1,57 @@
+﻿@model Project_Stage.Models.ViewModels.EditProfileViewModel
+
+<link rel="stylesheet" href="~/css/Profile.css" />
+@{
+    ViewData["Title"] = "Modifier votre profile";
+}
+<div class="conteneur-page">
+    <h2 class="titre-page">@ViewData["Title"]</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alerte succes">@TempData["Success"]</div>
+    }
+
+    <form asp-action="EditProfile" method="post" class="formulaire" novalidate>
+        @if (ViewData.ModelState.ErrorCount > 0)
+        {
+            <div style="display:none" asp-validation-summary="All" class="resume-validation"></div>
+        }
+
+        <div class="ligne-champ">
+            <label asp-for="FullName" class="etiquette"></label>
+            <input asp-for="FullName" class="champ" />
+            <span asp-validation-for="FullName" class="erreur-champ"></span>
+        </div>
+
+        <div class="ligne-champ">
+            <label asp-for="Email" class="etiquette"></label>
+            <input asp-for="Email" class="champ" />
+            <span asp-validation-for="Email" class="erreur-champ"></span>
+        </div>
+
+        <div class="ligne-champ">
+            <label asp-for="password" class="etiquette"></label>
+            <input asp-for="password" class="champ" />
+            <span asp-validation-for="password" class="erreur-champ"></span>
+        </div>
+
+        <div class="ligne-champ">
+            <label asp-for="ConfirmPassword" class="etiquette"></label>
+            <input asp-for="ConfirmPassword" class="champ" />
+            <span asp-validation-for="ConfirmPassword" class="erreur-champ"></span>
+        </div>
+
+        <div class="ligne-champ">
+            <label asp-for="Telephone" class="etiquette"></label>
+            <input asp-for="Telephone" class="champ" />
+            <span asp-validation-for="Telephone" class="erreur-champ"></span>
+        </div>
+
+        <div class="actions-formulaire">
+            <button type="submit" class="bouton-principal">Enregistrer</button>
+            <a asp-action="list" asp-controller="Contrat" style="border-color:white; background-color:green; margin:60px, 10px, 59px, -22px; padding:12px; position:relative; left:200px; border-radius:8px; text-decoration:none ; color:white">Retourner a la liste des contrats</a>
+        </div>
+    </form>
+</div>
+

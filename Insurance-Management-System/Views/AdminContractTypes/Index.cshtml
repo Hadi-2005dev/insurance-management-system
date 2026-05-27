@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Project_Stage.Models.ContractType>
+
+@{
+    ViewData["Title"] = "Liste des Types de Contrats";
+}
+
+<link rel="stylesheet" href="~/css/ContratType.css" asp-append-version="true" />
+
+<h2 class="page-title">Liste des types d'assurance</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-add">Ajouter un type</a>
+</p>
+
+<table class="type-table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Description</th>
+            <th>Actif</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var type in Model)
+        {
+            <tr>
+                <td>@type.Id</td>
+                <td>@type.Name</td>
+                <td>@type.Description</td>
+                <td>@(type.IsActive ? "Oui" : "Non")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@type.Id" class="btn btn-edit">Modifier</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

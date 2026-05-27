@@ -1,0 +1,61 @@
+﻿@model Project_Stage.Models.RendezVous
+
+<link rel="stylesheet" href="~/css/EditRDV.css" asp-append-version="true" />
+
+@{
+    ViewData["Title"] = "Modifier un Rendez-vous";
+}
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="zone-erreurs-globales">
+        <ul>
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+<h2 class="titre-page">@ViewData["Title"]</h2>
+
+<form asp-action="Edit" method="post" class="formulaire-rdv">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="champ-formulaire">
+        <label asp-for="DateHeure" class="label-champ"></label>
+        <input asp-for="DateHeure" type="datetime-local" class="input-champ" readonly />
+        <span asp-validation-for="DateHeure" class="texte-erreur"></span>
+    </div>
+
+    <div class="champ-formulaire">
+        <label asp-for="Description" class="label-champ"></label>
+        <textarea asp-for="Description" class="input-champ zone-texte" readonly></textarea>
+        <span asp-validation-for="Description" class="texte-erreur"></span>
+    </div>
+
+    <div class="champ-formulaire">
+        <label asp-for="TypeRendezVous" class="label-champ"></label>
+        <input asp-for="TypeRendezVous" class="input-champ" readonly />
+        <span asp-validation-for="TypeRendezVous" class="texte-erreur"></span>
+    </div>
+
+    <div class="champ-formulaire">
+        <label asp-for="Statut" class="label-champ"></label>
+        <select asp-for="Statut" class="input-champ">
+            <option>En attente</option>
+            <option>Accepté</option>
+            <option>Refusé</option>
+            <option>Déplacé</option>
+        </select>
+        <span asp-validation-for="Statut" class="texte-erreur"></span>
+    </div>
+
+    <div class="boutons-formulaire">
+        <button type="submit" class="bouton vert">Enregistrer</button>
+        <a asp-action="List" class="bouton gris">Annuler</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

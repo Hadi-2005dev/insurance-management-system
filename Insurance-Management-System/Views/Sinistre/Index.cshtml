@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Project_Stage.Models.Sinistre>
+
+<link rel="stylesheet" href="~/css/sinistre.css" asp-append-version="true" />
+@{
+    ViewData["Title"] = "Liste des sinistres";
+}
+
+<h2 style="width:fit-content; background-color:white ; position:relative; left: 498px;">Mes sinistres</h2>
+
+<div class="sinistre-list-container">
+    <table class="table sinistre-table">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Lieu</th>
+                <th>Statut</th>
+                <th>Contrat</th>
+                <th>Date événement</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var sinistre in Model)
+            {
+                <tr>
+                    <td>@sinistre.TypeSinistre?.Libelle</td>
+                    <td>@sinistre.Description</td>
+                    <td>@sinistre.Lieu</td>
+                    <td>@sinistre.Statut</td>
+                    <td>@sinistre.Contrat?.Description</td>
+                    <td>@sinistre.DateEvenement.ToString("dd/MM/yyyy")</td>
+                       
+                <td>
+                    <div class="btn-group">
+                        <a asp-action="Edit" asp-route-id="@sinistre.Id" class="btn btn-edit">Modifier</a>
+                        <a asp-action="Delete" asp-route-id="@sinistre.Id" class="btn btn-delete">Supprimer</a>
+                    </div>
+                </td>
+            </tr>
+
+                <tr>
+                    <td colspan="7" style="background:#f0f0f0; font-style:italic;">
+                        
+                        @if (sinistre.Commentaires != null && sinistre.Commentaires.Any())
+                        {
+                            <strong>Commentaire admin :</strong> 
+                            @sinistre.Commentaires.First().Message
+                        }
+                        else
+                        {
+                            <em>Aucun commentaire admin pour ce sinistre.</em>
+                        }
+                    </td>
+                </tr>
+                        }
+        </tbody>
+    </table>
+
+    <a asp-action="Create" class="btn btn-primary btn-add-sinistre">Déclarer un sinistre</a>
+</div>

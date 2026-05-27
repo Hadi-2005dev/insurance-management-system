@@ -1,0 +1,21 @@
+﻿@model Project_Stage.Models.Sinistre
+
+@{
+    ViewData["Title"] = "Supprimer un Sinistre";
+}
+
+<link rel="stylesheet" href="~/css/sinistre-admin.css" asp-append-version="true" />
+
+<div class="container delete-confirm">
+    <h2 class="title">@ViewData["Title"]</h2>
+
+    <p>Êtes-vous sûr de vouloir supprimer le sinistre de <strong>@Model.Client?.FullName</strong> du <strong>@Model.DateEvenement.ToString("dd/MM/yyyy")</strong> ?</p>
+
+    <form asp-action="Delete" asp-controller="AdminSinistre" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="delete-buttons">
+            <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+            <button type="submit" class="btn btn-primary">Supprimer</button>
+        </div>
+    </form>
+</div>

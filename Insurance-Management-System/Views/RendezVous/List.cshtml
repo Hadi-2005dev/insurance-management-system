@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Project_Stage.Models.RendezVous>
+
+@{
+    ViewData["Title"] = "Gestion des Rendez-vous";
+}
+
+<link rel="stylesheet" href="~/css/rendezvous.css" />
+
+<div class="page-container">
+    <h2 class="page-title">@ViewData["Title"]</h2>
+
+    <table class="rdv-table">
+        <thead>
+            <tr>
+                <th>Date & Heure</th>
+                <th>Client</th>
+                <th>Description</th>
+                <th>Statut</th>
+                <th>Actions</th> 
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rdv in Model)
+            {
+                <tr>
+                    <td>@rdv.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        @if (rdv.client != null)
+                        {
+                            @rdv.client.FullName
+                        }
+                        else
+                        {
+                            @:Inconnu
+                        }
+                    </td>
+                    <td>@rdv.Description</td>
+                    <td>@rdv.Statut</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@rdv.Id" class="btn btn-primary">Modifier</a>
+                        <a asp-action="Delete" asp-route-id="@rdv.Id" class="btn btn-danger">Supprimer</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

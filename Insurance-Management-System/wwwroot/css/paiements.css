@@ -1,0 +1,45 @@
+﻿.titre-paiements {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.resume-paiements {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.resume-item {
+    text-align: center;
+}
+
+.resume-label {
+    font-weight: bold;
+    display: block;
+    color: #555;
+}
+
+.resume-valeur {
+    font-size: 1.2em;
+    color: #222;
+}
+
+.table-paiements {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .table-paiements th,
+    .table-paiements td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    .table-paiements th {
+        background-color: #f0f0f0;
+    }

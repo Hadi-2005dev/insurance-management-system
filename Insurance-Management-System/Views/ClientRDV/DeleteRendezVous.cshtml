@@ -1,0 +1,25 @@
+﻿@model Project_Stage.Models.RendezVous
+@{
+    ViewData["Title"] = "Annuler le rendez-vous";
+}
+
+<link rel="stylesheet" href="~/css/delete-rdv.css" />
+
+
+<div class="delete-container">
+    <h2 class="delete-title">Annuler ce rendez-vous</h2>
+
+    <div class="delete-details">
+        <p><strong>Date :</strong> @Model.DateHeure.ToString("dd/MM/yyyy")</p>
+        <p><strong>Heure :</strong> @Model.DateHeure.ToString("HH:mm")</p>
+        <p><strong>Type :</strong> @Model.TypeRendezVous</p>
+        <p><strong>Description :</strong> @Model.Description</p>
+    </div>
+
+    <form asp-action="DeleteRendezVous" method="post">
+        <input type="hidden" asp-for="Id" />
+        <p class="confirmation-message">Etes-vous sur de vouloir annuler ce rendez-vous ?</p>
+        <button type="submit" class="btn-delete">Confirmer l'annulation</button>
+        <a href="@Url.Action("MesRendezVous", "ClientRDV")" class="link-cancel">Annuler</a>
+    </form>
+</div>

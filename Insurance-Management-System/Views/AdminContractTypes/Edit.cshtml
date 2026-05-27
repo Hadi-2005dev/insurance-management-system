@@ -1,0 +1,56 @@
+﻿@model Project_Stage.Models.ContractType
+
+@{
+    ViewData["Title"] = "Modifier un Type de Contrat";
+}
+
+<link rel="stylesheet" href="~/css/ContratType.css" asp-append-version="true" />
+
+<h2 class="page-title">Modifier un type d'assurance</h2>
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="validation-summary-errors" style="color:red; margin-bottom:10px;">
+        <ul>
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="form-simple">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-input" />
+        <span asp-validation-for="Name" class="form-error"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description" class="form-label"></label>
+        <input asp-for="Description" class="form-input" />
+        <span asp-validation-for="Description" class="form-error"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Montant" class="form-label"></label>
+        <input asp-for="Montant" class="form-input" type="number" step="0.01" />
+        <span asp-validation-for="Montant" class="form-error"></span>
+    </div>
+
+    <div class="form-group-check">
+        <input asp-for="IsActive" class="form-checkbox" />
+        <label asp-for="IsActive" class="form-label-check">Actif</label>
+    </div>
+
+    <button type="submit" class="btn-submit">Sauvegarder</button>
+    <a asp-action="Index" class="btn-cancel">Annuler</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

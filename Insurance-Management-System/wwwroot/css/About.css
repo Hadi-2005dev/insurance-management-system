@@ -1,0 +1,214 @@
+﻿body {
+    background: #e9f3ff url('/images/Leo.jpeg') no-repeat center top;
+    background-size: cover;
+    background-attachment: scroll;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 10%;
+    background: #ffffff;
+    opacity: 80%;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+    .hero-content h1 {
+        font-size: 36px;
+        color: #1d3557;
+        margin-bottom: 20px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .hero-content .btn-primary {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 24px;
+        background-color: #007bff;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+    }
+
+        .hero-content .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+.hero-image {
+    flex: 1;
+    min-width: 300px;
+    max-height: 500px;
+}
+
+    .hero-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+
+
+.values-section {
+    background-color: #f0f4f8;
+    padding: 60px 10%;
+    text-align: center;
+    opacity: 93%;
+}
+
+    .values-section h2 {
+        font-size: 28px;
+        margin-bottom: 30px;
+        color: #1d3557;
+    }
+
+.team-img {
+    width: 100%;
+    max-width: 900px;
+    border-radius: 10px;
+    margin: 0 auto 40px;
+    display: block;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.values-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.value-item {
+    background-color: white;
+    padding: 25px 20px;
+    border-radius: 10px;
+    max-width: 300px;
+    flex: 1;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+    .value-item:hover {
+        transform: translateY(-5px);
+    }
+
+    .value-item h3 {
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+
+    .value-item p {
+        color: #555;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+@media (max-width: 1024px) {
+    .hero {
+        padding: 40px 5%;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content, .hero-image {
+        min-width: unset;
+        width: 100%;
+    }
+
+        .hero-content h1 {
+            font-size: 32px;
+        }
+
+    .hero-image {
+        margin-top: 30px;
+    }
+
+    .values-section {
+        padding: 40px 5%;
+    }
+
+        .values-section h2 {
+            font-size: 24px;
+        }
+
+    .values-list {
+        gap: 20px;
+    }
+
+    .value-item {
+        max-width: 350px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        background-size: cover;
+    }
+
+    .hero {
+        padding: 30px 4%;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .hero-content .btn-primary {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .values-section {
+        padding: 30px 4%;
+    }
+
+        .values-section h2 {
+            font-size: 22px;
+        }
+
+    .values-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .value-item {
+        max-width: 90%;
+        padding: 20px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 24px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .values-section h2 {
+        font-size: 20px;
+    }
+}

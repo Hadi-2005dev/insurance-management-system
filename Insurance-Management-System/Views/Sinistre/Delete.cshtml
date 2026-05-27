@@ -1,0 +1,44 @@
+﻿@model Project_Stage.Models.Sinistre
+
+@{
+    ViewData["Title"] = "Supprimer un sinistre";
+}
+
+<link rel="stylesheet" href="~/css/sinistre.css" asp-append-version="true" />
+
+<div class="sinistre-container">
+    <h2>@ViewData["Title"]</h2>
+
+    <div class="sinistre-details">
+        <div class="detail-item">
+            <span class="detail-label">Type de sinistre :</span>
+            <span class="detail-value">@Model.TypeSinistre?.Libelle</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Contrat :</span>
+            <span class="detail-value">@Model.Contrat?.Description</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Lieu :</span>
+            <span class="detail-value">@Model.Lieu</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Description :</span>
+            <span class="detail-value">@Model.Description</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Date de l'événement :</span>
+            <span class="detail-value">@Model.DateEvenement.ToString("dd/MM/yyyy")</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Statut :</span>
+            <span class="detail-value">@Model.Statut</span>
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-delete">Supprimer</button>
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>

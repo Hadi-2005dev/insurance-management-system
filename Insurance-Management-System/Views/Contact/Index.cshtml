@@ -1,0 +1,78 @@
+﻿@model Project_Stage.Models.Message
+
+<link rel="stylesheet" href="~/css/contact.css" />
+
+@{
+    ViewData["Title"] = "Contactez-nous";
+}
+
+<h2 class="titre-page">@ViewData["Title"]</h2>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert-success">
+        @ViewBag.Message
+    </div>
+}
+
+<form asp-action="Index" method="post" class="formulaire-contact">
+    <div>
+        <label asp-for="Nom"></label>
+        <input asp-for="Nom" />
+        <span asp-validation-for="Nom" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Sujet"></label>
+        <input asp-for="Sujet" />
+        <span asp-validation-for="Sujet" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Contenu"></label>
+        <textarea asp-for="Contenu" rows="5"></textarea>
+        <span asp-validation-for="Contenu" class="text-danger"></span>
+    </div>
+
+    <button type="submit">Envoyer</button>
+</form>
+
+<hr />
+
+
+<div class="bloc-agence">
+    <h3 class="titre-agence">Notre agence</h3>
+    <p class="coordonnees">Adresse : Rue Patriarche Howayek, Beyrouth, Liban</p>
+    <p class="coordonnees">Téléphone : +961 1 982 000</p>
+    <p class="coordonnees">Email : info@liaassurex.com</p>
+
+    <div id="map" class="carte-agence"></div>
+</div>
+
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    var map = L.map('map').setView([33.8992083, 35.5024306], 17);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    L.marker([33.8992083, 35.5024306])
+     .addTo(map)
+     .bindPopup("Notre agence – Bad Idrees, Centre-ville Beyrouth")
+     .openPopup();
+</script>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

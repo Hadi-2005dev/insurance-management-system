@@ -1,0 +1,75 @@
+﻿@model Project_Stage.Models.Sinistre
+
+<link rel="stylesheet" href="~/css/sinistre.css" asp-append-version="true" />
+
+@{
+    ViewData["Title"] = "Déclarer un sinistre";
+}
+
+<h2 style="width:fit-content; background-color:white ; position:relative; left: 498px;">Déclarer un sinistre</h2>
+
+<div class="sinistre-container">
+   
+    <form asp-action="Create" method="post">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-warning">
+                <ul>
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <div class="form-group">
+            <label asp-for="ContratId" class="control-label">Contrat</label>
+            <select asp-for="ContratId" class="form-control" asp-items="ViewBag.ContratsClient">
+                <option value="">-- Sélectionner un contrat --</option>
+            </select>
+            <span asp-validation-for="ContratId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="TypeSinistreId" class="control-label">Type de sinistre</label>
+            <select asp-for="TypeSinistreId" class="form-control" asp-items="ViewBag.TypeSinistreList">
+                <option value="">-- Sélectionner un type --</option>
+            </select>
+            <span asp-validation-for="TypeSinistreId" class="text-danger"></span>
+        </div>
+
+
+
+        <div class="form-group">
+            <label asp-for="Description" class="control-label">Description</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DateEvenement" class="control-label">Date de l'événement</label>
+            <input asp-for="DateEvenement" type="date" class="form-control" />
+            <span asp-validation-for="DateEvenement" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Lieu" class="control-label">Lieu de l'événement</label>
+            <input asp-for="Lieu" class="form-control" />
+            <span asp-validation-for="Lieu" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Déclarer</button>
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+
+    </form>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

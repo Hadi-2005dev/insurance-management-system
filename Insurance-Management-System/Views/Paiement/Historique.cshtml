@@ -1,0 +1,50 @@
+﻿@model List<Project_Stage.Models.Paiement>
+
+<link rel="stylesheet" href="~/css/paiements.css" />
+
+@{
+    ViewData["Title"] = "Historique des paiements";
+
+    var totalMontant = Model.Sum(p => p.Montant);
+    var dernierPaiement = Model.OrderByDescending(p => p.DatePaiement).FirstOrDefault();
+    var nombrePaiements = Model.Count;
+}
+
+<h2 class="titre-paiements">Historique des paiements</h2>
+
+<div class="resume-paiements">
+    <div class="resume-item">
+        <span class="resume-label">Total payé :</span>
+        <span class="resume-valeur">@totalMontant.ToString("C")</span>
+    </div>
+    <div class="resume-item">
+        <span class="resume-label">Dernier paiement :</span>
+        <span class="resume-valeur">
+            @(dernierPaiement != null ? dernierPaiement.DatePaiement.ToString("dd/MM/yyyy") : "-")
+        </span>
+    </div>
+    <div class="resume-item">
+        <span class="resume-label">Nombre de paiements :</span>
+        <span class="resume-valeur">@nombrePaiements</span>
+    </div>
+</div>
+
+<table class="table-paiements">
+    <thead>
+        <tr>
+            
+            <th>Date</th>
+            <th>Montant</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var paiement in Model)
+        {
+            <tr>
+                
+                <td style="background-color:azure">@paiement.DatePaiement.ToString("dd/MM/yyyy")</td>
+                <td style="background-color:azure">@paiement.Montant.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>

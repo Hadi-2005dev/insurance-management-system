@@ -1,0 +1,19 @@
+﻿@model Project_Stage.Models.Contrat
+@{
+    ViewData["Title"] = "Détails du contrat";
+}
+<link rel="stylesheet" href="~/css/contrat.css" asp-append-version="true" />
+
+<div class="contract-container">
+    <h2 class="contract-title">Détails du contrat</h2>
+
+    <div class="contract-details">
+        <p><strong>Type :</strong> @Model.ContractType.Name</p>
+        <p><strong>Description :</strong> @Model.Description</p>
+        <p><strong>Date de début :</strong> @Model.DateDebut.ToString("dd/MM/yyyy")</p>
+        <p><strong>Date de fin :</strong> @Model.DateFin.ToString("dd/MM/yyyy")</p>
+        <p><strong>Montant annuel :</strong> @Model.Montant.ToString("C")</p>
+    </div>
+
+    <a asp-action="List" class="contract-back-btn">Retour à la liste</a>
+</div>

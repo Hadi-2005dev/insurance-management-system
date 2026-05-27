@@ -1,0 +1,82 @@
+﻿@model List<Project_Stage.Models.Contrat>
+@{
+    ViewData["Title"] = "Liste des contrats";
+    var userRole = Context.Session.GetString("UserRole");
+}
+<link rel="stylesheet" href="~/css/contrat.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="contract-container">
+    <h2 class="contract-title">Liste des contrats</h2>
+
+    @* Affichage des messages TempData (succès, erreur, info) *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+    @if (TempData["InfoMessage"] != null)
+    {
+        <div class="alert alert-info">@TempData["InfoMessage"]</div>
+    }
+
+    @if (userRole == "Client")
+    {
+        <a asp-action="Create" class="contract-btn save">Ajouter un contrat</a>
+    }
+
+    <table class="contract-table">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Date début</th>
+                <th>Date fin</th>
+                <th>Montant</th>
+                @if (userRole == "Admin")
+                {
+                    <th>Client</th>
+                }
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @* Vérifiez que Model n'est pas null et contient des éléments avant d'itérer *@
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var contrat in Model)
+                {
+                    <tr>
+                        <td>@contrat.ContractType?.Name</td>
+                        <td>@contrat.Description</td>
+                        <td>@contrat.DateDebut.ToString("dd/MM/yyyy")</td>
+                        <td>@contrat.DateFin.ToString("dd/MM/yyyy")</td>
+                        <td>@contrat.Montant.ToString("C")</td>
+
+                        @if (userRole == "Admin")
+                        {
+                            <td>@contrat.user?.FullName</td>
+                        }
+
+                        <td>
+                            <div style="display: flex; gap: 10px;">
+                                <a class="action-btn details" href="@Url.Action("Details", "Contrat", new { id = contrat.Id })">Voir</a>
+                                <a class="action-btn edit" href="@Url.Action("Edit", "Contrat", new { id = contrat.Id })">Modifier</a>
+                                <a class="action-btn delete" href="@Url.Action("Delete", "Contrat", new { id = contrat.Id })">Supprimer</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="@(userRole == "Admin" ? "7" : "6")" style="text-align: center;">Aucun contrat trouvé.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

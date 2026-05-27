@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Recharger le solde";
+}
+<link rel="stylesheet" href="~/css/recharge.css" asp-append-version="true" />
+
+<div class="recharge-container">
+    <h2 class="recharge-titre">Recharger le solde</h2>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alerte-succes">@TempData["Message"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alerte-erreur">@TempData["Error"]</div>
+    }
+
+    <form asp-action="Recharger" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="champ-recharge">
+            <label for="montant">Montant à recharger</label>
+            <input type="number" name="montant" min="1" step="0.01" class="champ-texte" required />
+        </div>
+
+        <div class="boutons-actions">
+            <button type="submit" class="btn-principal">Recharger</button>
+            <a asp-action="List" asp-controller="Contrat" class="btn-secondaire">Annuler</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,54 @@
+﻿.delete-container {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border: 1px solid #ccc;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.delete-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #c0392b;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.delete-details p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.confirmation-message {
+    margin-top: 20px;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.btn-delete {
+    padding: 8px 20px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+    .btn-delete:hover {
+        background-color: #c0392b;
+    }
+
+.link-cancel {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+    .link-cancel:hover {
+        text-decoration: underline;
+    }

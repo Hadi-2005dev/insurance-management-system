@@ -1,0 +1,24 @@
+﻿@model Project_Stage.Models.RendezVous
+
+@{
+    ViewData["Title"] = "Supprimer le rendez-vous";
+}
+
+<link rel="stylesheet" href="~/css/rendezvous.css" asp-append-version="true" />
+
+<div class="delete-container">
+    <h2 class="delete-title">Confirmer la suppression</h2>
+
+    <div class="delete-details">
+        <p><strong>Date & Heure :</strong> @Model.DateHeure.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Client :</strong> @(Model.client != null ? Model.client.FullName : "Inconnu")</p>
+        <p><strong>Description :</strong> @Model.Description</p>
+        <p><strong>Statut :</strong> @Model.Statut</p>
+    </div>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Supprimer</button>
+        <a asp-action="List" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>

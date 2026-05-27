@@ -1,0 +1,156 @@
+﻿/* Titre principal */
+.titre-page {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+/* Formulaire */
+.formulaire-contact {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: #f7f7f7;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.08);
+}
+
+    .formulaire-contact div {
+        margin-bottom: 15px;
+    }
+
+    .formulaire-contact label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .formulaire-contact input,
+    .formulaire-contact textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.2s;
+    }
+
+        .formulaire-contact input:focus,
+        .formulaire-contact textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+    .formulaire-contact button {
+        background-color: #3498db;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+        .formulaire-contact button:hover {
+            background-color: #2980b9;
+        }
+
+/* Message de confirmation */
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 10px;
+    margin: 20px auto;
+    width: 80%;
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* Bloc Agence */
+.bloc-agence {
+    margin: 40px auto;
+    max-width: 700px;
+    padding: 25px;
+    background-color: #f0f9ff;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.06);
+    text-align: center;
+}
+
+.titre-agence {
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.coordonnees {
+    margin: 5px 0;
+    color: #333;
+}
+
+/* Carte Leaflet */
+.carte-agence {
+    height: 300px;
+    margin-top: 20px;
+    border-radius: @media (max-width: 768px)
+
+{
+    .formulaire-contact
+
+{
+    padding: 15px;
+    max-width: 90%;
+}
+
+.formulaire-contact button {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 18px;
+}
+
+.bloc-agence {
+    max-width: 95%;
+    padding: 15px;
+}
+
+.titre-page {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.titre-agence {
+    font-size: 20px;
+}
+
+.carte-agence {
+    height: 250px;
+}
+
+}
+
+@media (max-width: 480px) {
+    .formulaire-contact input,
+    .formulaire-contact textarea {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .titre-page {
+        font-size: 20px;
+    }
+
+    .titre-agence {
+        font-size: 18px;
+    }
+
+    .coordonnees {
+        font-size: 14px;
+    }
+
+    .carte-agence {
+        height: 200px;
+    }
+}

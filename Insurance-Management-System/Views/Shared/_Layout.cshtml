@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Project_Stage</title>
+    <link rel="icon" type="image/png" href="@Url.Content("~/images/aa.jpeg")" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Project_Stage.styles.css" asp-append-version="true" />
+</head>
+<body class="contract-page">
+    <header>
+        @{
+            var role = Context.Session.GetString("UserRole");
+            var isConnected = !string.IsNullOrEmpty(role);
+        }
+        <nav class="navbar">
+            <div class="navbar-left">
+                <img src="~/images/logo.svg" alt="LiaAssurex Logo" class="logo-img" />
+            </div>
+
+            <ul class="navbar-links">
+                @if (!isConnected)
+                {
+                    <li><a href="@Url.Action("About", "Home")">À propos</a></li>
+                }
+
+
+                @if (isConnected)
+                {
+                    if (role == "Admin")
+                    {
+                        <li><a href="@Url.Action("List", "Admin")">Utilisateurs</a></li>
+                        <li><a href="@Url.Action("Index", "AdminContractTypes")">Contrat Types List</a></li>
+                        <li><a href="@Url.Action("List", "RendezVous")">Rendez Vous</a></li>
+                        <li><a href="@Url.Action("List", "Contrat")">Tous les contrats</a></li>
+                        <li><a href="@Url.Action("Index", "AdminSinistre")">Liste des Sinistres</a></li>
+                    }
+                    else if (role == "Client")
+                    {
+
+                        <li><a href="@Url.Action("Recharger", "User")">Recharger le solde</a></li>
+                        <li><a href="@Url.Action("MesRendezVous", "ClientRDV")">Rendez vous</a></li>
+                        <li><a href="@Url.Action("Index", "Contact")">Contactez-nous</a></li>
+                        <li><a href="@Url.Action("EditProfile", "Client")">Modifier votre profile</a></li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Contrats
+                            </a>
+                            <ul class="dropdown-menu" style="margin-top:5px">
+                                <li><a class="dropdown-item" href="@Url.Action("List", "Contrat")">Mes contrats</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Historique", "Paiement")">Historique des paiements</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Sinistre")">Mes Sinistres</a></li>
+                            </ul>
+                        </li>
+
+
+
+
+
+                    }
+
+                    <li><a href="@Url.Action("Logout", "User")">Deconnexion</a></li>
+                }
+                else
+                {
+                    <li><a href="@Url.Action("Login", "User")">Connexion</a></li>
+                }
+
+              
+            </ul>
+        </nav>
+
+        @{
+            var bgColor = role == "Admin" ? "green" : "blue";
+        }
+        @if (!string.IsNullOrEmpty(role))
+        {
+            <div style="text-align:right; margin: 10px 20px;">
+                <span style="padding: 6px 14px; border-radius: 20px; background-color:@bgColor; font-weight: bold;">
+                    Page @(role == "Admin" ? "Admin" : "Client")
+                </span>
+            </div>
+        }
+
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+    @* <script>
+        const translations = {
+          fr: {
+            about: "À propos",
+            users: "Utilisateurs",
+            contractTypes: "Types de contrats",
+            appointments: "Rendez Vous",
+            allContracts: "Tous les contrats",
+            claimsList: "Liste des Sinistres",
+            myContracts: "Mes contrats",
+            recharge: "Recharger le solde",
+            myAppointments: "Rendez vous",
+            contactUs: "Contactez-nous",
+            editProfile: "Modifier votre profil",
+            myClaims: "Mes sinistres",
+            logout: "Déconnexion",
+            login: "Connexion"
+          },
+          en: {
+            about: "About",
+            users: "Users",
+            contractTypes: "Contract Types",
+            appointments: "Appointments",
+            allContracts: "All contracts",
+            claimsList: "Claims List",
+            myContracts: "My contracts",
+            recharge: "Recharge balance",
+            myAppointments: "Appointments",
+            contactUs: "Contact us",
+            editProfile: "Edit your profile",
+            myClaims: "My claims",
+            logout: "Logout",
+            login: "Login"
+          }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'fr';
+
+        function updateMenuLang() {
+          
+
+          
+          const links = document.querySelectorAll('.navbar-links li a');
+
+
+
+          links.forEach(link => {
+            const href = link.getAttribute('href').toLowerCase();
+
+            if (href.includes('about')) link.textContent = translations[currentLang].about;
+            else if (href.includes('admin') && href.includes('list')) link.textContent = translations[currentLang].users;
+            else if (href.includes('admincontracttypes')) link.textContent = translations[currentLang].contractTypes;
+            else if (href.includes('rendezvous')) link.textContent = translations[currentLang].appointments;
+            else if (href.includes('contrat') && href.includes('list') || href.includes('contrat') && href.includes('index') || href.includes('contrat') && href.includes('tous')) link.textContent = translations[currentLang].allContracts;
+            else if (href.includes('adminsinistre')) link.textContent = translations[currentLang].claimsList;
+            else if (href.includes('contrat') && !href.includes('list')) link.textContent = translations[currentLang].myContracts;
+            else if (href.includes('recharger')) link.textContent = translations[currentLang].recharge;
+            else if (href.includes('mesrendezvous')) link.textContent = translations[currentLang].myAppointments;
+            else if (href.includes('contact')) link.textContent = translations[currentLang].contactUs;
+            else if (href.includes('editprofile')) link.textContent = translations[currentLang].editProfile;
+            else if (href.includes('sinistre')) link.textContent = translations[currentLang].myClaims;
+            else if (href.includes('logout')) link.textContent = translations[currentLang].logout;
+            else if (href.includes('login')) link.textContent = translations[currentLang].login;
+          });
+
+
+                 const btnLabels = { fr: 'English', en: 'Français' };
+        document.getElementById('langBtn').textContent = btnLabels[currentLang];
+        }
+        function toggleLanguage() {
+          if (currentLang === 'fr') {
+            currentLang = 'en';
+          } else {
+            currentLang = 'fr';
+          }
+          localStorage.setItem('lang', currentLang);
+          updateMenuLang();
+          updatePageTexts();
+        }
+
+       
+
+        document.addEventListener("DOMContentLoaded", () => {
+          updateMenuLang();
+          updatePageTexts();
+        });
+    </script> *@
+
+
+    <footer class="main-footer">
+        <p>&copy; @DateTime.Now.Year - LiaAssurex | Tous droits réservés</p>
+    </footer>
+
+
+</body>
+</html>
